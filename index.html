@@ -5,60 +5,97 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sala Uddin — AI Automation Expert</title>
 <meta name="description" content="AI automation for e-commerce businesses: customer replies, order workflows, follow-ups and chatbots.">
+<meta property="og:title" content="Sala Uddin — AI Automation Expert">
+<meta property="og:description" content="Automate replies. Orders. Follow-ups. AI solutions for e-commerce businesses.">
+<meta property="og:image" content="banner.png">
 <link rel="icon" href="logo.png">
 <style>
-  :root{--navy:#0f2b46;--blue:#2563eb;--sky:#38bdf8;--muted:#475569;--bg:#f8fafc;--soft:#dbeafe;--card:#ffffff}
+  :root{--navy:#0a2038;--blue:#2563eb;--sky:#38bdf8;--muted:#475569;--bg:#f8fafc;--soft:#dbeafe;--card:#fff}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--navy);line-height:1.6}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--navy);line-height:1.6;overflow-x:hidden}
   .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-  header{position:sticky;top:0;background:rgba(248,250,252,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--soft);z-index:10}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+  @keyframes spinSlow{to{transform:rotate(360deg)}}
+  @keyframes gradientMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @keyframes pulseDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.55}}
+  .reveal{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.visible{opacity:1;transform:none}
+  header{position:sticky;top:0;background:rgba(248,250,252,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--soft);z-index:20}
   nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
-  .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.05rem}
-  .brand img{width:44px;height:44px;border-radius:50%;background:#fff}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800}
+  .brand img{width:46px;height:46px;border-radius:50%;background:#fff;animation:floaty 5s ease-in-out infinite}
   .brand span{color:var(--blue)}
-  nav a{color:var(--muted);text-decoration:none;margin-left:22px;font-weight:600;font-size:.95rem}
-  nav a:hover{color:var(--blue)}
-  .hero{padding:84px 0 64px;position:relative;overflow:hidden}
-  .hero::after{content:'';position:absolute;right:-180px;top:-220px;width:520px;height:520px;border-radius:50%;background:var(--soft);opacity:.7;z-index:-1}
-  .badge{display:inline-block;background:var(--soft);color:var(--blue);font-weight:700;font-size:.85rem;padding:6px 14px;border-radius:999px;margin-bottom:20px}
-  h1{font-size:clamp(2.2rem,5.5vw,3.6rem);line-height:1.12;letter-spacing:-.02em}
-  h1 .accent{color:var(--blue)}
-  .hero p{color:var(--muted);font-size:1.15rem;max-width:640px;margin:20px 0 32px}
-  .btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;padding:14px 28px;border-radius:12px;margin-right:12px}
+  nav .menu a{color:var(--muted);text-decoration:none;margin-left:22px;font-weight:600;font-size:.95rem;transition:color .25s}
+  nav .menu a:hover{color:var(--blue)}
+  .hero{padding:72px 0 40px;position:relative}
+  .orb{position:absolute;border-radius:50%;z-index:-1;filter:blur(2px)}
+  .orb1{width:420px;height:420px;background:var(--soft);right:-160px;top:-160px;animation:floaty 9s ease-in-out infinite}
+  .orb2{width:200px;height:200px;background:#bfdbfe;left:-90px;bottom:0;animation:floaty 7s ease-in-out infinite reverse}
+  .badge{display:inline-flex;align-items:center;gap:9px;background:var(--soft);color:var(--blue);font-weight:700;font-size:.85rem;padding:7px 16px;border-radius:999px;margin-bottom:22px;animation:fadeUp .8s ease both}
+  .badge i{width:9px;height:9px;border-radius:50%;background:var(--blue);animation:pulseDot 1.8s ease-in-out infinite}
+  h1{font-size:clamp(2.3rem,5.6vw,3.7rem);line-height:1.12;letter-spacing:-.02em;animation:fadeUp .8s .1s ease both}
+  h1 .accent{background:linear-gradient(90deg,var(--blue),var(--sky),var(--blue));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradientMove 4s linear infinite}
+  .hero p{color:var(--muted);font-size:1.15rem;max-width:650px;margin:20px 0 32px;animation:fadeUp .8s .2s ease both}
+  .cta{animation:fadeUp .8s .3s ease both}
+  .btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;padding:14px 28px;border-radius:12px;margin-right:12px;transition:transform .25s,box-shadow .25s}
+  .btn:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(37,99,235,.35)}
   .btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--soft)}
-  section{padding:56px 0}
-  h2{font-size:1.9rem;margin-bottom:8px;letter-spacing:-.01em}
-  .sub{color:var(--muted);margin-bottom:32px;max-width:620px}
+  .banner{margin:48px 0 8px;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px rgba(10,32,56,.25);animation:fadeUp .9s .4s ease both}
+  .banner img{width:100%;display:block;transition:transform 6s ease}
+  .banner:hover img{transform:scale(1.04)}
+  .ticker{margin:44px 0 0;background:var(--navy);color:#fff;overflow:hidden;padding:14px 0;transform:rotate(-1.2deg) scale(1.02)}
+  .ticker .track{display:flex;gap:48px;white-space:nowrap;width:max-content;animation:marquee 26s linear infinite;font-weight:700}
+  .ticker span{color:var(--sky)}
+  section{padding:60px 0}
+  h2{font-size:1.95rem;margin-bottom:8px;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin-bottom:34px;max-width:620px}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-  .card{background:var(--card);border:1px solid var(--soft);border-radius:18px;padding:26px}
-  .card .icon{font-size:1.7rem;margin-bottom:12px}
+  .card{background:var(--card);border:1px solid var(--soft);border-radius:18px;padding:28px;transition:transform .35s,box-shadow .35s}
+  .card:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 22px 40px rgba(10,32,56,.14)}
+  .card .icon{font-size:1.8rem;margin-bottom:12px;display:inline-block;animation:floaty 4.5s ease-in-out infinite}
+  .card:nth-child(2) .icon{animation-delay:.7s}.card:nth-child(3) .icon{animation-delay:1.4s}.card:nth-child(4) .icon{animation-delay:2.1s}
   .card h3{font-size:1.12rem;margin-bottom:8px}
   .card p{color:var(--muted);font-size:.97rem}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;text-align:center}
+  .stat{background:var(--navy);color:#fff;border-radius:18px;padding:30px 18px}
+  .stat b{font-size:2.2rem;color:var(--sky);display:block}
   .flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:700}
-  .flow .step{background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px}
-  .flow .arrow{color:var(--blue)}
+  .flow .step{background:var(--navy);color:#fff;padding:11px 19px;border-radius:999px;transition:transform .3s,background .3s}
+  .flow .step:hover{transform:translateY(-4px) scale(1.05);background:var(--blue)}
+  .flow .arrow{color:var(--blue);animation:pulseDot 2s ease-in-out infinite}
   .links{display:flex;flex-wrap:wrap;gap:12px}
-  .links a{background:#fff;border:1px solid var(--soft);color:var(--navy);text-decoration:none;font-weight:700;padding:12px 20px;border-radius:12px}
-  .links a:hover{border-color:var(--blue);color:var(--blue)}
+  .links a{background:#fff;border:1px solid var(--soft);color:var(--navy);text-decoration:none;font-weight:700;padding:12px 20px;border-radius:12px;transition:all .3s}
+  .links a:hover{border-color:var(--blue);color:#fff;background:var(--blue);transform:translateY(-3px)}
   footer{border-top:1px solid var(--soft);padding:28px 0;color:var(--muted);font-size:.92rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap"><nav>
   <div class="brand"><img src="logo.png" alt="Sala Uddin AI Automation logo">Sala Uddin <span>AI Automation</span></div>
-  <div><a href="#services">Services</a><a href="#how">How it works</a><a href="#contact">Contact</a></div>
+  <div class="menu"><a href="#services">Services</a><a href="#how">How it works</a><a href="#contact">Contact</a></div>
 </nav></div></header>
 
 <div class="wrap">
   <div class="hero">
-    <div class="badge">AI Automation for E-commerce</div>
+    <div class="orb orb1"></div><div class="orb orb2"></div>
+    <div class="badge"><i></i>AI Automation for E-commerce</div>
     <h1>Automate replies.<br>Orders. <span class="accent">Follow-ups.</span></h1>
     <p>I'm Sala Uddin, an AI automation expert from Chattogram, Bangladesh. I help e-commerce businesses answer customers instantly, organize orders, and follow up on time — without adding more manual work.</p>
-    <a class="btn" href="#contact">Work with me</a>
-    <a class="btn ghost" href="#services">See services</a>
+    <div class="cta"><a class="btn" href="#contact">Work with me</a><a class="btn ghost" href="#services">See services</a></div>
+    <div class="banner"><img src="banner.png" alt="Sala Uddin AI Automation banner"></div>
   </div>
+</div>
 
-  <section id="services">
+<div class="ticker"><div class="track" id="tickerTrack">
+  <div>AI Chatbots <span>✦</span> Order Workflows <span>✦</span> Follow-up Automation <span>✦</span> Daily Reports <span>✦</span> 24/7 Customer Replies <span>✦</span>&nbsp;</div>
+</div></div>
+
+<div class="wrap">
+  <section id="services" class="reveal">
     <h2>What I build</h2>
     <p class="sub">Practical automation for Facebook pages and online shops, starting with one small workflow.</p>
     <div class="grid">
@@ -69,7 +106,16 @@
     </div>
   </section>
 
-  <section id="how">
+  <section class="reveal">
+    <div class="stats">
+      <div class="stat"><b><span class="count" data-target="24">0</span>/7</b>Customer replies</div>
+      <div class="stat"><b><span class="count" data-target="4">0</span></b>Core automations</div>
+      <div class="stat"><b><span class="count" data-target="1">0</span></b>Workflow to start</div>
+      <div class="stat"><b><span class="count" data-target="100">0</span>%</b>Organized orders</div>
+    </div>
+  </section>
+
+  <section id="how" class="reveal">
     <h2>How it works</h2>
     <p class="sub">One connected workflow, from the first message to the final report.</p>
     <div class="flow">
@@ -82,7 +128,7 @@
     </div>
   </section>
 
-  <section id="contact">
+  <section id="contact" class="reveal">
     <h2>Let's talk</h2>
     <p class="sub">Want to see what automation could do for your shop? Reach me on any of these:</p>
     <div class="links">
@@ -99,5 +145,19 @@
     <span>Chattogram, Bangladesh</span>
   </footer>
 </div>
+
+<script>
+  const track=document.getElementById('tickerTrack');
+  track.innerHTML+=track.innerHTML;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  const cio=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return; cio.unobserve(e.target);
+    const target=+e.target.dataset.target; let n=0;
+    const step=Math.max(1,Math.round(target/40));
+    const t=setInterval(()=>{n+=step; if(n>=target){n=target;clearInterval(t)} e.target.textContent=n},30);
+  }),{threshold:.5});
+  document.querySelectorAll('.count').forEach(el=>cio.observe(el));
+</script>
 </body>
 </html>
