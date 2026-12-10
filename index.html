@@ -272,6 +272,37 @@
     </div>
   </section>
 
+
+<script>
+(function(){
+  var chatBox=document.getElementById('chatBox');
+  var chatInput=document.getElementById('chatInput');
+  var answers={price:'Price jante product-er naam ba screenshot pathan, ami sathe sathe daam janiye dibo.',delivery:'Dhakar vitore delivery charge 80 taka, Dhakar baire 130 taka. Delivery time 2-3 din.',order:'Order korte naam, thikana ar phone number din — confirmation message auto chole jabe.',stock:'Stock check kore ekhoni janacchi. Size bolle aro druto hobe!',default:'Dhonnobad! Ei proshnota manush team-er kache pathiye dilam, tara druto reply diben. Price/delivery/order niye chaile ekhoni bolte pari.'};
+  function addMsg(text,who){var d=document.createElement('div');d.className='msg '+who;d.textContent=text;chatBox.appendChild(d);chatBox.scrollTop=chatBox.scrollHeight;}
+  function botReply(q){var s=String(q).toLowerCase(),key='default';
+    if(s.indexOf('price')>-1||s.indexOf('daam')>-1||s.indexOf('dam')>-1)key='price';
+    else if(s.indexOf('delivery')>-1||s.indexOf('charge')>-1)key='delivery';
+    else if(s.indexOf('order')>-1)key='order';
+    else if(s.indexOf('stock')>-1||s.indexOf('ache')>-1)key='stock';
+    setTimeout(function(){addMsg(answers[key],'bot');},450);}
+  window.sendChat=function(){var v=chatInput.value.trim();if(!v)return;addMsg(v,'user');chatInput.value='';botReply(v);};
+  window.quickAsk=function(b){addMsg(b.textContent,'user');botReply(b.getAttribute('data-q')||b.textContent);};
+  chatInput.addEventListener('keydown',function(e){if(e.key==='Enter')window.sendChat();});
+  window.calc=function(){
+    var m=document.getElementById('msgRange'),n=document.getElementById('minRange');
+    document.getElementById('msgCount').textContent=m.value;
+    document.getElementById('minCount').textContent=n.value;
+    document.getElementById('savedHours').textContent=(m.value*n.value*0.9/60).toFixed(1)+' hrs';
+  };
+  window.runSim=function(){
+    var steps=document.querySelectorAll('#simSteps .sim-step');
+    steps.forEach(function(s){s.classList.remove('active');});
+    steps.forEach(function(s,i){setTimeout(function(){s.classList.add('active');},i*650);});
+  };
+  window.calc();
+})();
+</script>
+
   <section id="skills" class="reveal">
     <h2>Skills</h2>
     <p class="sub">Tools and workflows I use to automate e-commerce operations.</p>
@@ -336,28 +367,6 @@
   addEventListener('scroll',()=>toTop.classList.toggle('show',scrollY>500),{passive:true});
   toTop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 
-  const chatBox=document.getElementById('chatBox'),chatInput=document.getElementById('chatInput');
-  const answers={price:'Price jante product-er naam ba screenshot pathan, ami sathe sathe daam janiye dibo.',delivery:'Dhakar vitore delivery charge 80 taka, Dhakar baire 130 taka. Delivery time 2-3 din.',order:'Order korte naam, thikana ar phone number din — confirmation message auto chole jabe.',stock:'Stock check kore ekhoni janacchi. Size bolle aro druto hobe!',default:'Dhonnobad! Ei proshnota manush team-er kache pathiye dilam, tara druto reply diben. Price/delivery/order niye chaile ekhoni bolte pari.'};
-  function addMsg(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chatBox.appendChild(d);chatBox.scrollTop=chatBox.scrollHeight}
-  function botReply(q){const s=q.toLowerCase();let key='default';
-    if(s.includes('price')||s.includes('daam')||s.includes('dam'))key='price';
-    else if(s.includes('delivery')||s.includes('charge'))key='delivery';
-    else if(s.includes('order'))key='order';
-    else if(s.includes('stock')||s.includes('ache'))key='stock';
-    setTimeout(()=>addMsg(answers[key],'bot'),450)}
-  function sendChat(){const v=chatInput.value.trim();if(!v)return;addMsg(v,'user');chatInput.value='';botReply(v)}
-  window.sendChat=sendChat; window.calc=calc;
-  chatInput.addEventListener('keydown',e=>{if(e.key==='Enter')sendChat()});
-  window.quickAsk=function(b){addMsg(b.textContent,'user');botReply(b.dataset.q)};
-  const msgRange=document.getElementById('msgRange'),minRange=document.getElementById('minRange');
-  function calc(){document.getElementById('msgCount').textContent=msgRange.value;document.getElementById('minCount').textContent=minRange.value;
-    const saved=msgRange.value*minRange.value*0.9/60;document.getElementById('savedHours').textContent=saved.toFixed(1)+' hrs'}
-  msgRange.addEventListener('input',calc);minRange.addEventListener('input',calc);calc();
-  window.runSim=function(){
-    const steps=document.querySelectorAll('#simSteps .sim-step');
-    steps.forEach(s=>s.classList.remove('active'));
-    steps.forEach((s,i)=>setTimeout(()=>s.classList.add('active'),i*650));
-  };
 </script>
 
 <a class="messenger-float" href="https://m.me/SalaUddinAIAutomation" target="_blank" rel="noopener" aria-label="Chat on Messenger" title="Chat on Messenger">
