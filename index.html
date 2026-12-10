@@ -245,18 +245,18 @@
       <div class="demo-card">
         <h3>🤖 AI Chat Demo</h3>
         <div class="quick">
-          <button data-q="price">Price?</button><button data-q="delivery">Delivery charge?</button>
-          <button data-q="order">How to order?</button><button data-q="stock">Stock ache?</button>
+          <button data-q="price" onclick="quickAsk(this)">Price?</button><button data-q="delivery" onclick="quickAsk(this)">Delivery charge?</button>
+          <button data-q="order" onclick="quickAsk(this)">How to order?</button><button data-q="stock" onclick="quickAsk(this)">Stock ache?</button>
         </div>
         <div class="chat-box" id="chatBox"><div class="msg bot">Assalamu alaikum! Ami demo AI assistant. Price, delivery ba order niye proshno korun.</div></div>
-        <div class="chat-row"><input id="chatInput" placeholder="Type your question..."><button id="chatSend">Send</button></div>
+        <div class="chat-row"><input id="chatInput" placeholder="Type your question..."><button id="chatSend" onclick="sendChat()">Send</button></div>
       </div>
       <div class="demo-card calc">
         <h3>⏱️ Time-Saved Calculator</h3>
         <label>Messages per day: <span id="msgCount">100</span></label>
-        <input type="range" id="msgRange" min="10" max="1000" step="10" value="100">
+        <input type="range" id="msgRange" min="10" max="1000" step="10" value="100" oninput="calc()" onchange="calc()">
         <label>Minutes per reply: <span id="minCount">3</span></label>
-        <input type="range" id="minRange" min="1" max="10" value="3">
+        <input type="range" id="minRange" min="1" max="10" value="3" oninput="calc()" onchange="calc()">
         <div class="result"><b id="savedHours">4.5 hrs</b>saved every day with auto-replies</div>
       </div>
       <div class="demo-card">
@@ -267,7 +267,7 @@
           <span class="sim-step">Order</span><span class="sim-step">Confirmation</span>
           <span class="sim-step">Follow-up</span><span class="sim-step">Report</span>
         </div>
-        <button class="sim-btn" id="simPlay">▶ Run workflow</button>
+        <button class="sim-btn" id="simPlay" onclick="runSim()">▶ Run workflow</button>
       </div>
     </div>
   </section>
@@ -346,18 +346,18 @@
     else if(s.includes('stock')||s.includes('ache'))key='stock';
     setTimeout(()=>addMsg(answers[key],'bot'),450)}
   function sendChat(){const v=chatInput.value.trim();if(!v)return;addMsg(v,'user');chatInput.value='';botReply(v)}
-  document.getElementById('chatSend').addEventListener('click',sendChat);
+  window.sendChat=sendChat; window.calc=calc;
   chatInput.addEventListener('keydown',e=>{if(e.key==='Enter')sendChat()});
-  document.querySelectorAll('.quick button').forEach(b=>b.addEventListener('click',()=>{addMsg(b.textContent,'user');botReply(b.dataset.q)}));
+  window.quickAsk=function(b){addMsg(b.textContent,'user');botReply(b.dataset.q)};
   const msgRange=document.getElementById('msgRange'),minRange=document.getElementById('minRange');
   function calc(){document.getElementById('msgCount').textContent=msgRange.value;document.getElementById('minCount').textContent=minRange.value;
     const saved=msgRange.value*minRange.value*0.9/60;document.getElementById('savedHours').textContent=saved.toFixed(1)+' hrs'}
   msgRange.addEventListener('input',calc);minRange.addEventListener('input',calc);calc();
-  document.getElementById('simPlay').addEventListener('click',()=>{
+  window.runSim=function(){
     const steps=document.querySelectorAll('#simSteps .sim-step');
     steps.forEach(s=>s.classList.remove('active'));
     steps.forEach((s,i)=>setTimeout(()=>s.classList.add('active'),i*650));
-  });
+  };
 </script>
 
 <a class="messenger-float" href="https://m.me/SalaUddinAIAutomation" target="_blank" rel="noopener" aria-label="Chat on Messenger" title="Chat on Messenger">
