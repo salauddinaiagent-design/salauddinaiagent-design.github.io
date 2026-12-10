@@ -149,6 +149,31 @@
 
   .intro-video{margin:36px 0 8px;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px rgba(10,32,56,.3);border:1px solid rgba(255,255,255,.6)}
   .intro-video video{width:100%;display:block;background:#071a30}
+
+  .demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+  .demo-card{background:linear-gradient(160deg,#ffffff,#e0f2fe 55%,#ede9fe);border:1px solid var(--soft);border-radius:22px;padding:26px;box-shadow:0 14px 32px rgba(29,111,242,.1)}
+  body.dark .demo-card{background:linear-gradient(160deg,#0f172a,#1e1b4b);border-color:#334155}
+  .chat-box{height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:6px 2px;margin-bottom:14px}
+  .msg{max-width:85%;padding:10px 15px;border-radius:16px;font-size:.95rem;animation:fadeUp .4s ease both}
+  .msg.bot{background:var(--soft);align-self:flex-start;border-bottom-left-radius:4px}
+  body.dark .msg.bot{background:#1e293b}
+  .msg.user{background:linear-gradient(120deg,var(--blue),var(--violet));color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+  .chat-row{display:flex;gap:10px}
+  .chat-row input{flex:1;padding:12px 16px;border-radius:12px;border:1px solid var(--soft);font-size:.95rem;background:#fff;color:var(--navy)}
+  body.dark .chat-row input{background:#0f172a;border-color:#334155;color:#e2e8f0}
+  .chat-row button{background:linear-gradient(120deg,var(--blue),var(--violet));color:#fff;border:none;padding:12px 20px;border-radius:12px;font-weight:700;cursor:pointer}
+  .quick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .quick button{background:#fff;border:1px solid var(--soft);border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600}
+  body.dark .quick button{background:#0f172a;border-color:#334155;color:#e2e8f0}
+  .calc label{font-weight:700;display:block;margin:16px 0 6px}
+  .calc input[type=range]{width:100%;accent-color:var(--violet)}
+  .calc .result{background:linear-gradient(135deg,#071a30,#3b1d7a);color:#fff;border-radius:16px;padding:20px;margin-top:20px;text-align:center}
+  .calc .result b{font-size:1.9rem;color:#7dd3fc;display:block}
+  .sim-steps{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+  .sim-step{padding:11px 18px;border-radius:999px;background:#fff;border:2px solid var(--soft);font-weight:700;transition:all .4s}
+  body.dark .sim-step{background:#0f172a;border-color:#334155}
+  .sim-step.active{background:linear-gradient(120deg,var(--blue),var(--violet));color:#fff;transform:scale(1.08);border-color:transparent}
+  .sim-btn{background:linear-gradient(120deg,var(--blue),var(--violet));color:#fff;border:none;padding:13px 26px;border-radius:12px;font-weight:700;cursor:pointer}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -157,7 +182,7 @@
   <div class="brand"><img src="logo.png" alt="Sala Uddin AI Automation logo">Sala Uddin <span>AI Automation</span></div>
   <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
   <button class="burger" id="burger" aria-label="Menu">☰</button>
-  <div class="menu" id="navMenu"><a href="#services">Services</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a class="cta-nav" href="https://m.me/SalaUddinAIAutomation" target="_blank" rel="noopener">Chat now</a></div>
+  <div class="menu" id="navMenu"><a href="#services">Services</a><a href="#how">How it works</a><a href="#ai-demo">AI Demo</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a class="cta-nav" href="https://m.me/SalaUddinAIAutomation" target="_blank" rel="noopener">Chat now</a></div>
 </nav></div></header>
 
 <div class="wrap">
@@ -211,6 +236,41 @@
     </div>
   </section>
 
+
+
+  <section id="ai-demo" class="reveal">
+    <h2>Try the AI demo</h2>
+    <p class="sub">Uncommon AI features, live on this page — chat with the demo bot, simulate a workflow, and estimate your time savings.</p>
+    <div class="demo-grid">
+      <div class="demo-card">
+        <h3>🤖 AI Chat Demo</h3>
+        <div class="quick">
+          <button data-q="price">Price?</button><button data-q="delivery">Delivery charge?</button>
+          <button data-q="order">How to order?</button><button data-q="stock">Stock ache?</button>
+        </div>
+        <div class="chat-box" id="chatBox"><div class="msg bot">Assalamu alaikum! Ami demo AI assistant. Price, delivery ba order niye proshno korun.</div></div>
+        <div class="chat-row"><input id="chatInput" placeholder="Type your question..."><button id="chatSend">Send</button></div>
+      </div>
+      <div class="demo-card calc">
+        <h3>⏱️ Time-Saved Calculator</h3>
+        <label>Messages per day: <span id="msgCount">100</span></label>
+        <input type="range" id="msgRange" min="10" max="1000" step="10" value="100">
+        <label>Minutes per reply: <span id="minCount">3</span></label>
+        <input type="range" id="minRange" min="1" max="10" value="3">
+        <div class="result"><b id="savedHours">4.5 hrs</b>saved every day with auto-replies</div>
+      </div>
+      <div class="demo-card">
+        <h3>🔁 Workflow Simulator</h3>
+        <p>Press play and watch an order move through the automation workflow.</p>
+        <div class="sim-steps" id="simSteps">
+          <span class="sim-step">Message</span><span class="sim-step">AI Reply</span>
+          <span class="sim-step">Order</span><span class="sim-step">Confirmation</span>
+          <span class="sim-step">Follow-up</span><span class="sim-step">Report</span>
+        </div>
+        <button class="sim-btn" id="simPlay">▶ Run workflow</button>
+      </div>
+    </div>
+  </section>
 
   <section id="skills" class="reveal">
     <h2>Skills</h2>
@@ -275,6 +335,29 @@
   const toTop=document.getElementById('toTop');
   addEventListener('scroll',()=>toTop.classList.toggle('show',scrollY>500),{passive:true});
   toTop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+
+  const chatBox=document.getElementById('chatBox'),chatInput=document.getElementById('chatInput');
+  const answers={price:'Price jante product-er naam ba screenshot pathan, ami sathe sathe daam janiye dibo.',delivery:'Dhakar vitore delivery charge 80 taka, Dhakar baire 130 taka. Delivery time 2-3 din.',order:'Order korte naam, thikana ar phone number din — confirmation message auto chole jabe.',stock:'Stock check kore ekhoni janacchi. Size bolle aro druto hobe!',default:'Dhonnobad! Ei proshnota manush team-er kache pathiye dilam, tara druto reply diben. Price/delivery/order niye chaile ekhoni bolte pari.'};
+  function addMsg(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chatBox.appendChild(d);chatBox.scrollTop=chatBox.scrollHeight}
+  function botReply(q){const s=q.toLowerCase();let key='default';
+    if(s.includes('price')||s.includes('daam')||s.includes('dam'))key='price';
+    else if(s.includes('delivery')||s.includes('charge'))key='delivery';
+    else if(s.includes('order'))key='order';
+    else if(s.includes('stock')||s.includes('ache'))key='stock';
+    setTimeout(()=>addMsg(answers[key],'bot'),450)}
+  function sendChat(){const v=chatInput.value.trim();if(!v)return;addMsg(v,'user');chatInput.value='';botReply(v)}
+  document.getElementById('chatSend').addEventListener('click',sendChat);
+  chatInput.addEventListener('keydown',e=>{if(e.key==='Enter')sendChat()});
+  document.querySelectorAll('.quick button').forEach(b=>b.addEventListener('click',()=>{addMsg(b.textContent,'user');botReply(b.dataset.q)}));
+  const msgRange=document.getElementById('msgRange'),minRange=document.getElementById('minRange');
+  function calc(){document.getElementById('msgCount').textContent=msgRange.value;document.getElementById('minCount').textContent=minRange.value;
+    const saved=msgRange.value*minRange.value*0.9/60;document.getElementById('savedHours').textContent=saved.toFixed(1)+' hrs'}
+  msgRange.addEventListener('input',calc);minRange.addEventListener('input',calc);calc();
+  document.getElementById('simPlay').addEventListener('click',()=>{
+    const steps=document.querySelectorAll('#simSteps .sim-step');
+    steps.forEach(s=>s.classList.remove('active'));
+    steps.forEach((s,i)=>setTimeout(()=>s.classList.add('active'),i*650));
+  });
 </script>
 
 <a class="messenger-float" href="https://m.me/SalaUddinAIAutomation" target="_blank" rel="noopener" aria-label="Chat on Messenger" title="Chat on Messenger">
