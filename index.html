@@ -146,6 +146,9 @@
   .to-top{position:fixed;left:22px;bottom:22px;width:52px;height:52px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;font-size:1.3rem;cursor:pointer;box-shadow:0 14px 30px rgba(124,58,237,.4);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:50}
   .to-top.show{opacity:1;pointer-events:auto}
   .to-top:hover{transform:translateY(-4px)}
+
+  .intro-video{margin:36px 0 8px;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px rgba(10,32,56,.3);border:1px solid rgba(255,255,255,.6)}
+  .intro-video video{width:100%;display:block;background:#071a30}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -165,6 +168,8 @@
     <p>I'm Sala Uddin, an AI automation expert from Chattogram, Bangladesh. I help e-commerce businesses answer customers instantly, organize orders, and follow up on time — without adding more manual work.</p>
     <div class="cta"><a class="btn" href="#contact">Work with me</a><a class="btn ghost" href="#services">See services</a></div>
     <div class="banner"><img src="banner.png" alt="Sala Uddin AI Automation banner"></div>
+    <div class="intro-video"><video controls preload="metadata" poster="banner.png" src="intro.mp4"></video></div>
+
   </div>
 </div>
 
