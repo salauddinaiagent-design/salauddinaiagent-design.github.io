@@ -75,6 +75,26 @@
   .messenger-float:hover{transform:scale(1.12)}
   .messenger-float::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(0,178,255,.55);animation:pulseDot 2s ease-in-out infinite}
   .messenger-float svg{width:32px;height:32px;fill:#fff}
+
+  ::selection{background:#7c3aed;color:#fff}
+  ::-webkit-scrollbar{width:11px}::-webkit-scrollbar-track{background:#eaf3ff}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(#1d6ff2,#7c3aed);border-radius:8px}
+  h2{position:relative;display:inline-block;padding-bottom:12px}
+  h2::after{content:'';position:absolute;left:0;bottom:0;width:64px;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--blue),var(--violet),var(--sky))}
+  .card{border-radius:22px;backdrop-filter:blur(6px)}
+  .card h3{letter-spacing:-.01em}
+  .stat{box-shadow:0 18px 36px rgba(10,32,56,.22);transition:transform .35s}
+  .stat:hover{transform:translateY(-6px)}
+  .banner{border:1px solid rgba(255,255,255,.6)}
+  .links a{box-shadow:0 8px 20px rgba(29,111,242,.08)}
+  footer{margin-top:10px}
+  @media (max-width:640px){
+    nav .menu{display:none}
+    .hero{padding:48px 0 28px}
+    .btn{display:block;text-align:center;margin:0 0 12px}
+    section{padding:42px 0}
+    .messenger-float{right:16px;bottom:16px;width:56px;height:56px}
+  }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
