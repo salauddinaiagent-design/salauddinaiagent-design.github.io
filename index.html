@@ -123,14 +123,38 @@
   .stat:nth-child(3){background:linear-gradient(150deg,#064e3b,#059669 60%,#22d3ee)}
   .stat:nth-child(4){background:linear-gradient(150deg,#7c2d12,#ea580c 60%,#db2777)}
   .badge{background:linear-gradient(90deg,#dbeafe,#ede9fe,#fce7f3)}
+
+  body.dark{background:linear-gradient(125deg,#020617,#1e1b4b 35%,#082f49 65%,#3b0764);background-size:300% 300%;color:#e2e8f0}
+  body.dark header{background:rgba(2,6,23,.9);border-color:#1e293b}
+  body.dark nav .menu a{color:#cbd5e1}
+  body.dark nav .menu a:hover{background:#1e293b;color:#7dd3fc}
+  body.dark .hero p,body.dark .sub,body.dark .card p,body.dark footer{color:#94a3b8}
+  body.dark .card{background:linear-gradient(160deg,#0f172a,#1e1b4b);border-color:#334155}
+  body.dark .links a{background:#0f172a;color:#e2e8f0;border-color:#334155}
+  body.dark .btn.ghost{background:#0f172a;color:#e2e8f0;border-color:#334155}
+  .theme-toggle{background:#fff;border:1px solid var(--soft);border-radius:999px;width:46px;height:46px;cursor:pointer;font-size:1.15rem}
+  body.dark .theme-toggle{background:#0f172a;border-color:#334155}
+  .chips{display:flex;flex-wrap:wrap;gap:12px}
+  .chip{background:#fff;border:1px solid var(--soft);padding:11px 20px;border-radius:999px;font-weight:700;transition:all .3s}
+  .chip:hover{background:linear-gradient(120deg,var(--blue),var(--violet));color:#fff;transform:translateY(-3px)}
+  body.dark .chip{background:#0f172a;border-color:#334155}
+  .faq details{background:#fff;border:1px solid var(--soft);border-radius:16px;padding:20px 24px;margin-bottom:14px}
+  body.dark .faq details{background:#0f172a;border-color:#334155}
+  .faq summary{font-weight:800;cursor:pointer}
+  .faq p{color:var(--muted);margin-top:10px}
+  body.dark .faq p{color:#94a3b8}
+  .to-top{position:fixed;left:22px;bottom:22px;width:52px;height:52px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;font-size:1.3rem;cursor:pointer;box-shadow:0 14px 30px rgba(124,58,237,.4);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:50}
+  .to-top.show{opacity:1;pointer-events:auto}
+  .to-top:hover{transform:translateY(-4px)}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap"><nav>
   <div class="brand"><img src="logo.png" alt="Sala Uddin AI Automation logo">Sala Uddin <span>AI Automation</span></div>
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
   <button class="burger" id="burger" aria-label="Menu">☰</button>
-  <div class="menu" id="navMenu"><a href="#services">Services</a><a href="#how">How it works</a><a href="#contact">Contact</a><a class="cta-nav" href="https://m.me/SalaUddinAIAutomation" target="_blank" rel="noopener">Chat now</a></div>
+  <div class="menu" id="navMenu"><a href="#services">Services</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a class="cta-nav" href="https://m.me/SalaUddinAIAutomation" target="_blank" rel="noopener">Chat now</a></div>
 </nav></div></header>
 
 <div class="wrap">
@@ -182,6 +206,27 @@
     </div>
   </section>
 
+
+  <section id="skills" class="reveal">
+    <h2>Skills</h2>
+    <p class="sub">Tools and workflows I use to automate e-commerce operations.</p>
+    <div class="chips">
+      <span class="chip">AI Chatbots</span><span class="chip">Workflow Automation</span>
+      <span class="chip">Order Management</span><span class="chip">Customer Service Automation</span>
+      <span class="chip">Follow-up Systems</span><span class="chip">Daily Reporting</span>
+      <span class="chip">Facebook Page Automation</span><span class="chip">E-commerce Operations</span>
+    </div>
+  </section>
+
+  <section id="faq" class="reveal faq">
+    <h2>FAQ</h2>
+    <p class="sub">Common questions about getting started with automation.</p>
+    <details><summary>Where should I start?</summary><p>Start with one small, repeated workflow — for example, automatic replies to price and size questions. Once that runs well, add order confirmation and follow-ups step by step.</p></details>
+    <details><summary>Will automation replace my team?</summary><p>No. Automation removes repetitive work so your team can focus on complex questions and real customer care. A human always takes over when a conversation needs one.</p></details>
+    <details><summary>Does it work for Facebook page shops?</summary><p>Yes. The workflows are built for e-commerce businesses selling through Facebook pages and websites: replies, orders, follow-ups and daily reports.</p></details>
+    <details><summary>How do I get started with you?</summary><p>Tap the Messenger button on this page and tell me which task takes most of your team's time. We will pick the first workflow together.</p></details>
+  </section>
+
   <section id="contact" class="reveal">
     <h2>Let's talk</h2>
     <p class="sub">Want to see what automation could do for your shop? Reach me on any of these:</p>
@@ -218,10 +263,18 @@
   navMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navMenu.classList.remove('open')));
   const headerEl=document.querySelector('header');
   addEventListener('scroll',()=>headerEl.classList.toggle('scrolled',scrollY>24),{passive:true});
+
+  const themeToggle=document.getElementById('themeToggle');
+  if(localStorage.getItem('theme')==='dark'){document.body.classList.add('dark');themeToggle.textContent='☀️'}
+  themeToggle.addEventListener('click',()=>{const dark=document.body.classList.toggle('dark');themeToggle.textContent=dark?'☀️':'🌙';localStorage.setItem('theme',dark?'dark':'light')});
+  const toTop=document.getElementById('toTop');
+  addEventListener('scroll',()=>toTop.classList.toggle('show',scrollY>500),{passive:true});
+  toTop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 </script>
 
 <a class="messenger-float" href="https://m.me/SalaUddinAIAutomation" target="_blank" rel="noopener" aria-label="Chat on Messenger" title="Chat on Messenger">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.14 2 11.25c0 2.92 1.46 5.52 3.74 7.18V22l3.42-1.88c.9.25 1.85.38 2.84.38 5.52 0 10-4.14 10-9.25S17.52 2 12 2zm1.06 12.44-2.55-2.72-4.98 2.72 5.48-5.82 2.61 2.72 4.92-2.72-5.48 5.82z"/></svg>
 </a>
+<button class="to-top" id="toTop" aria-label="Back to top">↑</button>
 </body>
 </html>
