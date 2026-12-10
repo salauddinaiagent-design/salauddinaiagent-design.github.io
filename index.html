@@ -70,6 +70,11 @@
   .links a{background:#fff;border:1px solid var(--soft);color:var(--navy);text-decoration:none;font-weight:700;padding:12px 20px;border-radius:12px;transition:all .3s}
   .links a:hover{border-color:var(--blue);color:#fff;background:var(--blue);transform:translateY(-3px)}
   footer{border-top:1px solid var(--soft);padding:28px 0;color:var(--muted);font-size:.92rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  .messenger-float{position:fixed;right:22px;bottom:22px;width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#00b2ff,#006aff 55%,#7c3aed);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 32px rgba(0,106,255,.45);z-index:50;transition:transform .3s;animation:floaty 4s ease-in-out infinite}
+  .messenger-float:hover{transform:scale(1.12)}
+  .messenger-float::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(0,178,255,.55);animation:pulseDot 2s ease-in-out infinite}
+  .messenger-float svg{width:32px;height:32px;fill:#fff}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -159,5 +164,9 @@
   }),{threshold:.5});
   document.querySelectorAll('.count').forEach(el=>cio.observe(el));
 </script>
+
+<a class="messenger-float" href="https://m.me/SalaUddinAIAutomation" target="_blank" rel="noopener" aria-label="Chat on Messenger" title="Chat on Messenger">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.14 2 11.25c0 2.92 1.46 5.52 3.74 7.18V22l3.42-1.88c.9.25 1.85.38 2.84.38 5.52 0 10-4.14 10-9.25S17.52 2 12 2zm1.06 12.44-2.55-2.72-4.98 2.72 5.48-5.82 2.61 2.72 4.92-2.72-5.48 5.82z"/></svg>
+</a>
 </body>
 </html>
