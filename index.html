@@ -196,10 +196,22 @@
     .theme-toggle{align-self:flex-start}
     .burger{display:none!important}
   }
+
+  #particles{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55}
+  #scrollProgress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--blue),var(--violet),#db2777,var(--sky));z-index:100;transition:width .1s linear}
+  .typing{font-weight:800;color:var(--blue);min-height:1.6em}
+  .typing::after{content:'▌';animation:pulseDot 1s steps(1) infinite;color:var(--violet)}
+  .card,.demo-card{transform-style:preserve-3d;will-change:transform}
+  .hero h1{text-shadow:0 6px 30px rgba(29,111,242,.18)}
+  .banner,.intro-video{position:relative}
+  .banner::after,.intro-video::after{content:'';position:absolute;inset:0;border-radius:24px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);pointer-events:none}
+  @keyframes shimmer{from{background-position:-200% 0}to{background-position:200% 0}}
+  .badge{background:linear-gradient(90deg,#dbeafe,#ede9fe,#fce7f3,#dbeafe);background-size:200% auto;animation:shimmer 5s linear infinite}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div id="scrollProgress"></div><canvas id="particles"></canvas>
 <header><div class="wrap"><nav>
   <div class="brand"><img src="logo.png" alt="Sala Uddin AI Automation logo">Sala Uddin <span>AI Automation</span></div>
   <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
@@ -213,6 +225,7 @@
     
     <div class="badge"><i></i>AI Automation for E-commerce</div>
     <h1>Automate replies.<br>Orders. <span class="accent">Follow-ups.</span></h1>
+    <p class="typing" id="typing"></p>
     <p>I'm Sala Uddin, an AI automation expert from Chattogram, Bangladesh. I help e-commerce businesses answer customers instantly, organize orders, and follow up on time — without adding more manual work.</p>
     <div class="cta"><a class="btn" href="#contact">Work with me</a><a class="btn ghost" href="#services">See services</a></div>
     <div class="banner"><img src="banner.png" alt="Sala Uddin AI Automation banner"></div>
@@ -390,6 +403,30 @@
   addEventListener('scroll',()=>toTop.classList.toggle('show',scrollY>500),{passive:true});
   toTop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 
+
+  // scroll progress
+  addEventListener('scroll',function(){var h=document.documentElement;var pct=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;document.getElementById('scrollProgress').style.width=pct+'%';},{passive:true});
+  // typing effect
+  (function(){var words=['AI Chatbots','Order Automation','Follow-up Systems','Daily Reports','24/7 Customer Replies'];var el=document.getElementById('typing');var wi=0,ci=0,del=false;
+    function tick(){var w=words[wi];el.textContent='I build '+w.slice(0,ci);
+      if(!del){ci++;if(ci>w.length){del=true;return setTimeout(tick,1400);}}
+      else{ci--;if(ci===0){del=false;wi=(wi+1)%words.length;}}
+      setTimeout(tick,del?38:78);}
+    tick();})();
+  // card tilt
+  document.querySelectorAll('.card,.demo-card').forEach(function(card){
+    card.addEventListener('mousemove',function(e){var r=card.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5;var y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(800px) rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg) translateY(-6px)';});
+    card.addEventListener('mouseleave',function(){card.style.transform='';});
+  });
+  // particles
+  (function(){var c=document.getElementById('particles'),ctx=c.getContext('2d');var W,H,pts=[];
+    function resize(){W=c.width=innerWidth;H=c.height=innerHeight;}
+    resize();addEventListener('resize',resize);
+    for(var i=0;i<55;i++)pts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2.4+.6,s:Math.random()*.45+.12,hue:[217,262,199,330][i%4]});
+    (function draw(){ctx.clearRect(0,0,W,H);
+      pts.forEach(function(pt){pt.y-=pt.s;if(pt.y<-6){pt.y=H+6;pt.x=Math.random()*W;}
+        ctx.beginPath();ctx.arc(pt.x,pt.y,pt.r,0,7);ctx.fillStyle='hsla('+pt.hue+',90%,62%,.65)';ctx.fill();});
+      requestAnimationFrame(draw);})();})();
 </script>
 
 <a class="messenger-float" href="https://m.me/SalaUddinAIAutomation" target="_blank" rel="noopener" aria-label="Chat on Messenger" title="Chat on Messenger">
